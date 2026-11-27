@@ -1,15 +1,38 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Support\Permissions;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('auth.login');
+})->name('home');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::CREATE_INVOICES])
+    ->get('/invoices', fn () => view('placeholder', ['title' => 'Invoices']))
+    ->name('invoices.index');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::APPROVE_JOURNAL_ENTRIES])
+    ->get('/journal-entries', fn () => view('placeholder', ['title' => 'Journal Entries']))
+    ->name('journal-entries.index');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::VIEW_REPORTS])
+    ->get('/reports', fn () => view('placeholder', ['title' => 'Reports']))
+    ->name('reports.index');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_CHART_OF_ACCOUNTS])
+    ->get('/chart-of-accounts', fn () => view('placeholder', ['title' => 'Chart of Accounts']))
+    ->name('chart-of-accounts.index');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_USERS])
+    ->get('/users', fn () => view('placeholder', ['title' => 'Users']))
+    ->name('users.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
