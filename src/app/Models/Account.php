@@ -13,9 +13,13 @@ class Account extends Model
     use HasFactory;
 
     public const TYPE_ASSET = 'Asset';
+
     public const TYPE_LIABILITY = 'Liability';
+
     public const TYPE_EQUITY = 'Equity';
+
     public const TYPE_INCOME = 'Income';
+
     public const TYPE_EXPENSE = 'Expense';
 
     public const TYPES = [
@@ -27,9 +31,11 @@ class Account extends Model
     ];
 
     public const NORMAL_DEBIT = 'Debit';
+
     public const NORMAL_CREDIT = 'Credit';
 
     public const CLASSIFICATION_BALANCE_SHEET = 'Balance Sheet';
+
     public const CLASSIFICATION_INCOME_STATEMENT = 'Income Statement';
 
     protected $fillable = [
@@ -79,9 +85,13 @@ class Account extends Model
             : self::CLASSIFICATION_BALANCE_SHEET;
     }
 
+    public function journalLines(): HasMany
+    {
+        return $this->hasMany(JournalLine::class);
+    }
+
     public function hasPostedActivity(): bool
     {
-        // No transaction/journal posting tables yet; update when posting is implemented.
-        return false;
+        return $this->journalLines()->exists();
     }
 }

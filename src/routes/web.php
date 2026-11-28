@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CashbookController;
 use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SettingController;
@@ -20,6 +21,21 @@ Route::get('/dashboard', function () {
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::CREATE_INVOICES])
     ->get('/invoices', fn () => view('placeholder', ['title' => 'Invoices']))
     ->name('invoices.index');
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::VIEW_CASHBOOK])
+    ->controller(CashbookController::class)
+    ->group(function () {
+        Route::get('/cashbook', 'index')->name('cashbook.index');
+
+        Route::middleware('permission:'.Permissions::CREATE_CASHBOOK_TRANSACTIONS)->group(function () {
+            Route::get('/cashbook/create', 'create')->name('cashbook.create');
+            Route::post('/cashbook', 'store')->name('cashbook.store');
+        });
+
+        Route::delete('/cashbook/{cashbookTransaction}', 'destroy')
+            ->middleware('permission:'.Permissions::VOID_CASHBOOK_TRANSACTIONS)
+            ->name('cashbook.destroy');
+    });
 
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::APPROVE_JOURNAL_ENTRIES])
     ->get('/journal-entries', fn () => view('placeholder', ['title' => 'Journal Entries']))

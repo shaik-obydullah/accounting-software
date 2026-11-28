@@ -55,6 +55,14 @@
             </x-sidebar-link>
         @endif
 
+        @if ($can(\App\Support\Permissions::VIEW_CASHBOOK))
+            <x-sidebar-link :href="route('cashbook.index')" :active="request()->routeIs('cashbook.*')" label="Cash Book">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7h18v12H3V7zm0 4h18M7 7v4m10-4v4M7 15h4" />
+                </svg>
+            </x-sidebar-link>
+        @endif
+
         @if ($can(\App\Support\Permissions::APPROVE_JOURNAL_ENTRIES))
             <x-sidebar-link :href="route('journal-entries.index')" :active="request()->routeIs('journal-entries.index')" label="Journal Entries">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
