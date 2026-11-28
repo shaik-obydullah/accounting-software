@@ -23,7 +23,7 @@
                 <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-gray-200">
                         <p class="text-sm font-medium text-gray-500">{{ __('Revenue this month') }}</p>
-                        <p class="mt-2 text-2xl font-semibold text-gray-900">$0.00</p>
+                        <p class="mt-2 text-2xl font-semibold text-gray-900">{{ \App\Models\Setting::formatMoney(0) }}</p>
                         <p class="mt-1 text-xs text-gray-400">{{ __('Connect your ledger for live data.') }}</p>
                     </div>
 
@@ -35,13 +35,13 @@
 
                     <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-gray-200">
                         <p class="text-sm font-medium text-gray-500">{{ __('Expenses this month') }}</p>
-                        <p class="mt-2 text-2xl font-semibold text-gray-900">$0.00</p>
+                        <p class="mt-2 text-2xl font-semibold text-gray-900">{{ \App\Models\Setting::formatMoney(0) }}</p>
                         <p class="mt-1 text-xs text-gray-400">{{ __('Recorded transactions.') }}</p>
                     </div>
 
                     <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-gray-200">
                         <p class="text-sm font-medium text-gray-500">{{ __('Cash balance') }}</p>
-                        <p class="mt-2 text-2xl font-semibold text-gray-900">$0.00</p>
+                        <p class="mt-2 text-2xl font-semibold text-gray-900">{{ \App\Models\Setting::formatMoney(0) }}</p>
                         <p class="mt-1 text-xs text-gray-400">{{ __('Across all accounts.') }}</p>
                     </div>
                 </div>

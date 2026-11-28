@@ -10,6 +10,7 @@ final class Permissions
     public const APPROVE_JOURNAL_ENTRIES = 'approve journal entries';
     public const MANAGE_USERS = 'manage users';
     public const MANAGE_CHART_OF_ACCOUNTS = 'manage chart of accounts';
+    public const MANAGE_SETTINGS = 'manage settings';
 
     /** @var array<int, string> */
     public const ALL = [
@@ -19,5 +20,6 @@ final class Permissions
         self::APPROVE_JOURNAL_ENTRIES,
         self::MANAGE_USERS,
         self::MANAGE_CHART_OF_ACCOUNTS,
+        self::MANAGE_SETTINGS,
     ];
 }

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserController;
 use App\Support\Permissions;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,13 @@ Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_USERS])
         Route::get('/users', 'index')->name('users.index');
         Route::get('/users/{user}/edit', 'edit')->name('users.edit');
         Route::patch('/users/{user}', 'update')->name('users.update');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_SETTINGS])
+    ->controller(SettingController::class)
+    ->group(function () {
+        Route::get('/settings', 'edit')->name('settings.edit');
+        Route::put('/settings', 'update')->name('settings.update');
     });
 
 Route::middleware('auth')->group(function () {
