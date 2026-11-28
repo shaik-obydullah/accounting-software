@@ -22,7 +22,7 @@
             @endif
 
             <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
-                <form method="POST" action="{{ route('settings.update') }}" class="space-y-5">
+                <form method="POST" action="{{ route('settings.update') }}">
                     @csrf
                     @method('PUT')
 
@@ -31,7 +31,7 @@
                         <p class="mt-1 text-sm text-gray-500">{{ __('Basic application settings.') }}</p>
                     </div>
 
-                    <div class="max-w-md">
+                    <div class="mt-5 max-w-md">
                         <x-input-label for="currency" :value="__('Currency')" />
                         <select id="currency" name="currency" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                             @foreach ($currencyOptions as $code => $label)
@@ -41,7 +41,18 @@
                         <x-input-error :messages="$errors->get('currency')" class="mt-2" />
                     </div>
 
-                    <div class="flex justify-end">
+                    <div class="mt-3 max-w-md">
+                        <x-input-label for="date_time_format" :value="__('Date & Time Format')" />
+                        <select id="date_time_format" name="date_time_format" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            @foreach ($dateTimeFormats as $format => $label)
+                                <option value="{{ $format }}" @selected(old('date_time_format', $settings['date_time_format']) === $format)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <p class="mt-1 text-xs text-gray-500">{{ __('Used for dates and timestamps throughout the application.') }}</p>
+                        <x-input-error :messages="$errors->get('date_time_format')" class="mt-2" />
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
                         <x-primary-button>{{ __('Save Settings') }}</x-primary-button>
                     </div>
                 </form>

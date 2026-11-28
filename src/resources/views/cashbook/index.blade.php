@@ -44,7 +44,7 @@
                     <form method="GET" action="{{ route('cashbook.index') }}" class="flex flex-col gap-3 sm:flex-row sm:items-end">
                         <div class="sm:w-80">
                             <x-input-label for="cash_account_id" :value="__('Cash Account')" />
-                            <select id="cash_account_id" name="cash_account_id" class="mt-2 block w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <select id="cash_account_id" name="cash_account_id" class="mt-2 block h-9 w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                 @foreach ($cashAccounts as $account)
                                     <option value="{{ $account->id }}" @selected($cashAccount && (int) $cashAccount->id === (int) $account->id)>
                                         {{ $account->code }} - {{ $account->name }}
@@ -52,7 +52,9 @@
                                 @endforeach
                             </select>
                         </div>
-                        <x-primary-button>{{ __('Filter') }}</x-primary-button>
+                        <button type="submit" class="inline-flex h-9 items-center self-end rounded-md bg-gray-800 px-3 text-xs font-semibold uppercase tracking-widest text-white hover:bg-gray-700 focus:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                            {{ __('Filter') }}
+                        </button>
                     </form>
                 </div>
 
@@ -76,7 +78,7 @@
                         <tbody class="divide-y divide-gray-100 bg-white">
                             @forelse ($rows as $transaction)
                                 <tr class="hover:bg-gray-50/70">
-                                    <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ $transaction->date->format('Y-m-d') }}</td>
+                                    <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ \App\Models\Setting::formatDate($transaction->date) }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-gray-900">{{ $transaction->number }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
                                         {{ $transaction->direction === \App\Models\CashbookTransaction::DIRECTION_RECEIPT ? __('Receipt') : __('Payment') }}

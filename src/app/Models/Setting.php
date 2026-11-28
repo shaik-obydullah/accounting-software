@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
@@ -31,6 +31,11 @@ class Setting extends Model
         self::$cache[$key] = $value;
     }
 
+    public static function flushCache(): void
+    {
+        self::$cache = [];
+    }
+
     /**
      * @return array<string, string>
      */
@@ -38,6 +43,7 @@ class Setting extends Model
     {
         return [
             'currency' => 'USD',
+            'date_time_format' => 'Y-m-d H:i',
         ];
     }
 
@@ -58,6 +64,49 @@ class Setting extends Model
             'ZAR' => 'ZAR - South African Rand',
             'KES' => 'KES - Kenyan Shilling',
         ];
+    }
+
+    /**
+     * Presets use a space between the date and time parts so the date-only
+     * format can be derived from the combined format.
+     *
+     * @return array<string, string>
+     */
+    public static function dateTimeFormats(): array
+    {
+        return [
+            'Y-m-d H:i' => '2026-11-28 14:30 (ISO, 24-hour)',
+            'Y-m-d h:i A' => '2026-11-28 02:30 PM (ISO, 12-hour)',
+            'd/m/Y H:i' => '28/11/2026 14:30 (DD/MM, 24-hour)',
+            'd/m/Y h:i A' => '28/11/2026 02:30 PM (DD/MM, 12-hour)',
+            'm/d/Y H:i' => '11/28/2026 14:30 (MM/DD, 24-hour)',
+            'm/d/Y h:i A' => '11/28/2026 02:30 PM (MM/DD, 12-hour)',
+            'd-M-Y H:i' => '28-Nov-2026 14:30 (DD-Mon, 24-hour)',
+        ];
+    }
+
+    public static function dateTimeFormat(): string
+    {
+        $format = static::get('date_time_format', static::defaults()['date_time_format']);
+
+        return is_string($format) && array_key_exists($format, static::dateTimeFormats())
+            ? $format
+            : static::defaults()['date_time_format'];
+    }
+
+    public static function dateFormat(): string
+    {
+        return explode(' ', static::dateTimeFormat(), 2)[0];
+    }
+
+    public static function formatDateTime(DateTimeInterface $value): string
+    {
+        return $value->format(static::dateTimeFormat());
+    }
+
+    public static function formatDate(DateTimeInterface $value): string
+    {
+        return $value->format(static::dateFormat());
     }
 
     public static function currencySymbol(?string $currency = null): string

@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Account;
 use App\Models\CashbookTransaction;
 use App\Models\JournalEntry;
+use App\Models\Setting;
 use App\Models\User;
 use App\Support\CashbookBalance;
 use App\Support\LedgerBalance;
@@ -27,6 +28,14 @@ class CashbookManagementTest extends TestCase
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
         $this->seed(RolePermissionSeeder::class);
+        Setting::flushCache();
+    }
+
+    protected function tearDown(): void
+    {
+        Setting::flushCache();
+
+        parent::tearDown();
     }
 
     public function test_authorized_user_can_view_cashbook(): void
@@ -179,6 +188,25 @@ class CashbookManagementTest extends TestCase
 
         $this->assertSame('75.00', CashbookBalance::for($pettyCash));
         $this->assertSame('400.00', CashbookBalance::for($cash));
+    }
+
+    public function test_cashbook_dates_use_the_configured_date_format(): void
+    {
+        $user = $this->authorizedUser();
+        $cash = $this->account('1000', Account::TYPE_ASSET, 'Cash');
+        $income = $this->account('4000', Account::TYPE_INCOME, 'Sales Revenue');
+
+        $this->record($user, $cash, $income, [
+            'number' => 'CR-DATE',
+            'date' => '2026-11-28',
+        ]);
+
+        Setting::set('date_time_format', 'd/m/Y h:i A');
+
+        $this->actingAs($user)
+            ->get(route('cashbook.index', ['cash_account_id' => $cash->id]))
+            ->assertOk()
+            ->assertSee('28/11/2026');
     }
 
     public function test_source_record_and_journal_roll_back_together_on_failure(): void
