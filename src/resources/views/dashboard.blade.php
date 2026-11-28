@@ -5,14 +5,9 @@
     @endphp
 
     <x-slot name="header">
-        <div>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Dashboard') }}
-            </h2>
-            <p class="mt-1 text-sm text-gray-500">
-                {{ __('Welcome back, :name.', ['name' => $user->name]) }}
-            </p>
-        </div>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
     </x-slot>
 
     <div class="py-6">

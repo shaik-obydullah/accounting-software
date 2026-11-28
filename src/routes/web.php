@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 use App\Support\Permissions;
 use Illuminate\Support\Facades\Route;
 
@@ -31,8 +32,12 @@ Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_CHART_O
     ->name('chart-of-accounts.index');
 
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_USERS])
-    ->get('/users', fn () => view('placeholder', ['title' => 'Users']))
-    ->name('users.index');
+    ->controller(UserController::class)
+    ->group(function () {
+        Route::get('/users', 'index')->name('users.index');
+        Route::get('/users/{user}/edit', 'edit')->name('users.edit');
+        Route::patch('/users/{user}', 'update')->name('users.update');
+    });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
