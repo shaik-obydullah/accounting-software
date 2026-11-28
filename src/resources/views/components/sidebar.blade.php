@@ -72,7 +72,7 @@
         @endif
 
         @if ($can(\App\Support\Permissions::MANAGE_CHART_OF_ACCOUNTS))
-            <x-sidebar-link :href="route('chart-of-accounts.index')" :active="request()->routeIs('chart-of-accounts.index')" label="Chart of Accounts">
+            <x-sidebar-link :href="route('chart-of-accounts.index')" :active="request()->routeIs('chart-of-accounts.*')" label="Chart of Accounts">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h10" />
                 </svg>

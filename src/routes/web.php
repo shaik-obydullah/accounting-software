@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChartOfAccountController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Support\Permissions;
@@ -28,8 +29,8 @@ Route::middleware(['auth', 'verified', 'permission:'.Permissions::VIEW_REPORTS])
     ->name('reports.index');
 
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_CHART_OF_ACCOUNTS])
-    ->get('/chart-of-accounts', fn () => view('placeholder', ['title' => 'Chart of Accounts']))
-    ->name('chart-of-accounts.index');
+    ->resource('chart-of-accounts', ChartOfAccountController::class)
+    ->except(['show']);
 
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_USERS])
     ->controller(UserController::class)
