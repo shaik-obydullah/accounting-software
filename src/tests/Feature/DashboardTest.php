@@ -88,8 +88,11 @@ class DashboardTest extends TestCase
             ->get('/dashboard')
             ->assertOk()
             ->assertSee('Invoices')
+            ->assertSee('Expenses')
+            ->assertSee('Journal Entries')
+            ->assertSee('Bank')
             ->assertSee('Reports')
-            ->assertDontSee('Journal Entries')
+            ->assertSee('Periods')
             ->assertDontSee('Chart of Accounts')
             ->assertDontSee('Users');
     }
@@ -123,7 +126,7 @@ class DashboardTest extends TestCase
         $this->actingAs($admin)->get('/chart-of-accounts')->assertOk();
     }
 
-    public function test_placeholder_page_renders_for_permitted_module(): void
+    public function test_reports_page_renders_for_permitted_module(): void
     {
         $user = User::factory()->create();
         $user->assignRole(Roles::VIEWER);
@@ -132,6 +135,7 @@ class DashboardTest extends TestCase
             ->get('/reports')
             ->assertOk()
             ->assertSee('Reports')
-            ->assertSee('This module is protected by a permission');
+            ->assertSee('Trial Balance')
+            ->assertSee('Income Statement');
     }
 }

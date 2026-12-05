@@ -16,6 +16,7 @@ class JournalLine extends Model
         'debit',
         'credit',
         'description',
+        'cost_centre',
     ];
 
     protected function casts(): array
@@ -34,5 +35,10 @@ class JournalLine extends Model
     public function account(): BelongsTo
     {
         return $this->belongsTo(Account::class);
+    }
+
+    public function signedAmount(): string
+    {
+        return bcsub((string) $this->debit, (string) $this->credit, 2);
     }
 }

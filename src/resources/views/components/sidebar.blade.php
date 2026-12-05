@@ -47,10 +47,18 @@
             </svg>
         </x-sidebar-link>
 
-        @if ($can(\App\Support\Permissions::CREATE_INVOICES))
-            <x-sidebar-link :href="route('invoices.index')" :active="request()->routeIs('invoices.index')" label="Invoices">
+        @if ($can(\App\Support\Permissions::VIEW_INVOICES))
+            <x-sidebar-link :href="route('invoices.index')" :active="request()->routeIs('invoices.*')" label="Invoices">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 14h6m-6-4h6m2-6H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2z" />
+                </svg>
+            </x-sidebar-link>
+        @endif
+
+        @if ($can(\App\Support\Permissions::VIEW_EXPENSES))
+            <x-sidebar-link :href="route('expenses.index')" :active="request()->routeIs('expenses.*')" label="Expenses">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6h18M3 12h18M3 18h18M7 3v18m10-18v18" />
                 </svg>
             </x-sidebar-link>
         @endif
@@ -63,18 +71,34 @@
             </x-sidebar-link>
         @endif
 
-        @if ($can(\App\Support\Permissions::APPROVE_JOURNAL_ENTRIES))
-            <x-sidebar-link :href="route('journal-entries.index')" :active="request()->routeIs('journal-entries.index')" label="Journal Entries">
+        @if ($can(\App\Support\Permissions::VIEW_JOURNALS))
+            <x-sidebar-link :href="route('journal-entries.index')" :active="request()->routeIs('journal-entries.*')" label="Journal Entries">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             </x-sidebar-link>
         @endif
 
+        @if ($can(\App\Support\Permissions::VIEW_BANK))
+            <x-sidebar-link :href="route('bank.index')" :active="request()->routeIs('bank.*')" label="Bank">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10l9-6 9 6M4 10v9m4-9v9m4-9v9m4-9v9m4-9v9M3 19h18" />
+                </svg>
+            </x-sidebar-link>
+        @endif
+
         @if ($can(\App\Support\Permissions::VIEW_REPORTS))
-            <x-sidebar-link :href="route('reports.index')" :active="request()->routeIs('reports.index')" label="Reports">
+            <x-sidebar-link :href="route('reports.index')" :active="request()->routeIs('reports.*')" label="Reports">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17V9m4 8V5m4 12v-7M4 19h16" />
+                </svg>
+            </x-sidebar-link>
+        @endif
+
+        @if ($can(\App\Support\Permissions::MANAGE_PERIODS))
+            <x-sidebar-link :href="route('periods.index')" :active="request()->routeIs('periods.*')" label="Periods">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3M4 11h16M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
             </x-sidebar-link>
         @endif
@@ -83,6 +107,14 @@
             <x-sidebar-link :href="route('chart-of-accounts.index')" :active="request()->routeIs('chart-of-accounts.*')" label="Chart of Accounts">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+            </x-sidebar-link>
+        @endif
+
+        @if ($can(\App\Support\Permissions::VIEW_AUDIT))
+            <x-sidebar-link :href="route('audit.index')" :active="request()->routeIs('audit.*')" label="Audit">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5h6M9 9h6M9 13h4m-7 8h12a1 1 0 001-1V4a1 1 0 00-1-1H6a1 1 0 00-1 1v16a1 1 0 001 1z" />
                 </svg>
             </x-sidebar-link>
         @endif

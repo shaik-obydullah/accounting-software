@@ -37,14 +37,33 @@ class RolePermissionSeeder extends Seeder
             Permissions::VIEW_CASHBOOK,
             Permissions::CREATE_CASHBOOK_TRANSACTIONS,
             Permissions::VOID_CASHBOOK_TRANSACTIONS,
+            Permissions::VIEW_INVOICES,
             Permissions::CREATE_INVOICES,
             Permissions::EDIT_INVOICES,
+            Permissions::VIEW_EXPENSES,
+            Permissions::CREATE_EXPENSES,
+            Permissions::VIEW_JOURNALS,
+            Permissions::CREATE_JOURNALS,
+            Permissions::POST_JOURNALS,
+            Permissions::REVERSE_JOURNALS,
+            Permissions::VIEW_BANK,
+            Permissions::MANAGE_BANK,
+            Permissions::RECONCILE_BANK,
+            Permissions::MANAGE_PERIODS,
+            Permissions::VIEW_AUDIT,
         ]);
 
         $manager->givePermissionTo([
             Permissions::VIEW_REPORTS,
             Permissions::VIEW_CASHBOOK,
+            Permissions::VIEW_INVOICES,
+            Permissions::VIEW_EXPENSES,
+            Permissions::VIEW_JOURNALS,
             Permissions::APPROVE_JOURNAL_ENTRIES,
+            Permissions::POST_JOURNALS,
+            Permissions::VIEW_BANK,
+            Permissions::RECONCILE_BANK,
+            Permissions::VIEW_AUDIT,
         ]);
 
         $viewer->givePermissionTo([

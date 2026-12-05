@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RolePermissionSeeder::class);
         $this->call(ChartOfAccountsSeeder::class);
+        $this->call(BankAccountSeeder::class);
 
         $user = User::firstOrCreate(
             ['email' => 'test@example.com'],

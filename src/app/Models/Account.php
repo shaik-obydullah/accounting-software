@@ -38,6 +38,22 @@ class Account extends Model
 
     public const CLASSIFICATION_INCOME_STATEMENT = 'Income Statement';
 
+    public const GROUP_REVENUE = 'Revenue';
+
+    public const GROUP_COST_OF_SALES = 'Cost of Sales';
+
+    public const GROUP_OPERATING_EXPENSES = 'Operating Expenses';
+
+    public const GROUP_CURRENT_ASSET = 'Current Asset';
+
+    public const GROUP_FIXED_ASSET = 'Fixed Asset';
+
+    public const GROUP_CURRENT_LIABILITY = 'Current Liability';
+
+    public const GROUP_LONG_TERM_LIABILITY = 'Long Term Liability';
+
+    public const GROUP_EQUITY = 'Equity';
+
     protected $fillable = [
         'code',
         'name',
@@ -45,15 +61,39 @@ class Account extends Model
         'normal_balance',
         'parent_id',
         'financial_statement_classification',
+        'report_group',
+        'cash_flow_classification',
         'description',
         'is_active',
+        'is_system',
     ];
 
     protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
+            'is_system' => 'boolean',
         ];
+    }
+
+    public function scopePostable(Builder $query): Builder
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function reportGroup(): string
+    {
+        if ($this->report_group) {
+            return $this->report_group;
+        }
+
+        return match ($this->type) {
+            self::TYPE_INCOME => self::GROUP_REVENUE,
+            self::TYPE_EXPENSE => self::GROUP_OPERATING_EXPENSES,
+            self::TYPE_LIABILITY => self::GROUP_CURRENT_LIABILITY,
+            self::TYPE_EQUITY => self::GROUP_EQUITY,
+            default => self::GROUP_CURRENT_ASSET,
+        };
     }
 
     public function parent(): BelongsTo
