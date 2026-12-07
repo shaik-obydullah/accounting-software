@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\Account;
+use App\Models\Setting;
 use App\Support\Permissions;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -18,7 +19,7 @@ class StoreInvoiceRequest extends FormRequest
     {
         $this->merge([
             'date' => $this->input('date') ?: now()->toDateString(),
-            'currency' => $this->input('currency') ?: 'GBP',
+            'currency' => $this->input('currency') ?: Setting::currencyCode(),
             'fx_rate' => $this->input('fx_rate') ?: 1,
             'channel' => $this->input('channel') ?: 'direct',
         ]);

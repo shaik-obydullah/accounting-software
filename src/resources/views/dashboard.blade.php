@@ -30,7 +30,7 @@
                     <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-gray-200">
                         <p class="text-sm font-medium text-gray-500">{{ __('Revenue this month') }}</p>
                         <p class="mt-2 text-2xl font-semibold text-gray-900">{{ \App\Models\Setting::formatMoney($revenue) }}</p>
-                        <p class="mt-1 text-xs text-gray-400">{{ __('Net of VAT and sales returns.') }}</p>
+                        <p class="mt-1 text-xs text-gray-400">{{ __('Net of :tax and sales returns.', ['tax' => \App\Models\Setting::taxLabel()]) }}</p>
                     </div>
 
                     <div class="rounded-lg bg-white p-5 shadow-sm ring-1 ring-gray-200">

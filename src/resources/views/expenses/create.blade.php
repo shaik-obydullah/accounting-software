@@ -55,8 +55,9 @@
                             <x-input-error :messages="$errors->get('net')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="tax" :value="__('VAT')" />
+                            <x-input-label for="tax" :value="$taxLabel" />
                             <x-text-input id="tax" name="tax" type="number" step="0.01" min="0" class="mt-2 block w-full" x-model="tax" />
+                            <p class="mt-1 text-xs text-gray-500">{{ __('Default rate: :rate%', ['rate' => rtrim(rtrim($defaultTaxRate, '0'), '.')]) }}</p>
                             <x-input-error :messages="$errors->get('tax')" class="mt-2" />
                         </div>
                         <div>
@@ -67,8 +68,8 @@
                         <div class="md:col-span-2">
                             <label class="inline-flex items-center gap-2 text-sm text-gray-700">
                                 <input type="hidden" name="tax_recoverable" value="0">
-                                <input type="checkbox" name="tax_recoverable" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm" @checked(old('tax_recoverable', true))>
-                                {{ __('VAT is recoverable (post to Input VAT)') }}
+                                <input type="checkbox" name="tax_recoverable" value="1" class="rounded border-gray-300 text-indigo-600 shadow-sm" @checked(old('tax_recoverable', \App\Models\Setting::taxRegistered()))>
+                                {{ __(':tax is recoverable (post to Input :tax)', ['tax' => $taxLabel]) }}
                             </label>
                         </div>
                         <div class="md:col-span-2">

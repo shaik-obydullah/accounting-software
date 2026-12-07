@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Account;
 use App\Models\Invoice;
+use App\Models\Setting;
 use App\Services\ReportService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class ReportController extends Controller
@@ -104,13 +104,20 @@ class ReportController extends Controller
 
     public function vat(Request $request): View
     {
-        $from = $request->input('from', now()->startOfQuarter()->toDateString());
+        $start = match (Setting::vatFilingFrequency()) {
+            'monthly' => now()->startOfMonth(),
+            'annual' => now()->startOfYear(),
+            default => now()->startOfQuarter(),
+        };
+
+        $from = $request->input('from', $start->toDateString());
         $to = $request->input('to', now()->toDateString());
 
         return view('reports.vat', [
             'from' => $from,
             'to' => $to,
             'summary' => $this->reports->vatSummary($from, $to),
+            'taxLabel' => Setting::taxLabel(),
         ]);
     }
 }

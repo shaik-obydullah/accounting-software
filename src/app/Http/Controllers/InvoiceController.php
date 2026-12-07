@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreInvoiceRequest;
 use App\Models\Account;
 use App\Models\Invoice;
+use App\Models\Setting;
 use App\Services\InvoiceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,11 @@ class InvoiceController extends Controller
                 ->where('type', Account::TYPE_INCOME)
                 ->orderBy('code')
                 ->get(),
-            'nextNumber' => 'INV-'.str_pad((string) (Invoice::query()->count() + 1), 4, '0', STR_PAD_LEFT),
+            'nextNumber' => Setting::invoiceNumberPrefix().str_pad((string) (Invoice::query()->count() + 1), 4, '0', STR_PAD_LEFT),
+            'defaultCurrency' => Setting::currencyCode(),
+            'defaultTaxRate' => Setting::taxRegistered() ? Setting::defaultTaxRate() : '0.00',
+            'defaultPaymentTerms' => Setting::defaultPaymentTerms(),
+            'taxLabel' => Setting::taxLabel(),
         ]);
     }
 

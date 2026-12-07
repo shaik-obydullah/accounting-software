@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Setting;
 use App\Models\User;
 use App\Support\Roles;
 use Database\Seeders\RolePermissionSeeder;
@@ -20,6 +21,29 @@ class DashboardTest extends TestCase
         app(PermissionRegistrar::class)->forgetCachedPermissions();
         $this->seed(RolePermissionSeeder::class);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+        Setting::flushCache();
+    }
+
+    protected function tearDown(): void
+    {
+        Setting::flushCache();
+
+        parent::tearDown();
+    }
+
+    public function test_dashboard_dates_follow_the_configured_date_format(): void
+    {
+        Setting::set('date_time_format', 'd/m/Y H:i');
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Month to date')
+            ->assertSee(now()->startOfMonth()->format('d/m/Y'))
+            ->assertSee(now()->format('d/m/Y'))
+            ->assertDontSee(now()->format('Y-m-d'));
     }
 
     public function test_dashboard_shows_the_collapsible_sidebar(): void

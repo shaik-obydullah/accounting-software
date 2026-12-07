@@ -42,8 +42,72 @@ class Setting extends Model
     public static function defaults(): array
     {
         return [
+            'company_name' => 'LedgerFlow',
+            'country' => 'GB',
             'currency' => 'USD',
             'date_time_format' => 'Y-m-d H:i',
+            'tax_registered' => '1',
+            'tax_label' => 'VAT',
+            'tax_registration_number' => '',
+            'default_tax_rate' => '20',
+            'vat_filing_frequency' => 'quarterly',
+            'default_payment_terms' => '30',
+            'invoice_number_prefix' => 'INV-',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function countryOptions(): array
+    {
+        return [
+            'AU' => 'Australia',
+            'BR' => 'Brazil',
+            'CA' => 'Canada',
+            'DE' => 'Germany',
+            'ES' => 'Spain',
+            'FR' => 'France',
+            'GB' => 'United Kingdom',
+            'IE' => 'Ireland',
+            'IN' => 'India',
+            'IT' => 'Italy',
+            'JP' => 'Japan',
+            'KE' => 'Kenya',
+            'MX' => 'Mexico',
+            'NG' => 'Nigeria',
+            'NL' => 'Netherlands',
+            'NZ' => 'New Zealand',
+            'SG' => 'Singapore',
+            'AE' => 'United Arab Emirates',
+            'US' => 'United States',
+            'ZA' => 'South Africa',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function taxLabelOptions(): array
+    {
+        return [
+            'VAT' => 'VAT - Value Added Tax',
+            'GST' => 'GST - Goods and Services Tax',
+            'Sales Tax' => 'Sales Tax',
+            'Consumption Tax' => 'Consumption Tax',
+            'Tax' => 'Tax',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function vatFilingFrequencies(): array
+    {
+        return [
+            'monthly' => 'Monthly',
+            'quarterly' => 'Quarterly',
+            'annual' => 'Annual',
         ];
     }
 
@@ -109,9 +173,97 @@ class Setting extends Model
         return $value->format(static::dateFormat());
     }
 
+    public static function companyName(): string
+    {
+        $name = static::get('company_name', static::defaults()['company_name']);
+
+        return is_string($name) && trim($name) !== ''
+            ? trim($name)
+            : static::defaults()['company_name'];
+    }
+
+    public static function country(): string
+    {
+        $country = static::get('country', static::defaults()['country']);
+
+        return is_string($country) && array_key_exists($country, static::countryOptions())
+            ? $country
+            : static::defaults()['country'];
+    }
+
+    public static function taxRegistered(): bool
+    {
+        return (string) static::get('tax_registered', static::defaults()['tax_registered']) === '1';
+    }
+
+    public static function taxLabel(): string
+    {
+        $label = static::get('tax_label', static::defaults()['tax_label']);
+
+        return is_string($label) && array_key_exists($label, static::taxLabelOptions())
+            ? $label
+            : static::defaults()['tax_label'];
+    }
+
+    public static function taxRegistrationNumber(): ?string
+    {
+        $number = static::get('tax_registration_number', static::defaults()['tax_registration_number']);
+
+        return is_string($number) && trim($number) !== '' ? trim($number) : null;
+    }
+
+    public static function defaultTaxRate(): string
+    {
+        $rate = static::get('default_tax_rate', static::defaults()['default_tax_rate']);
+
+        if (! is_numeric($rate) || (float) $rate < 0 || (float) $rate > 100) {
+            $rate = static::defaults()['default_tax_rate'];
+        }
+
+        return number_format((float) $rate, 2, '.', '');
+    }
+
+    public static function vatFilingFrequency(): string
+    {
+        $frequency = static::get('vat_filing_frequency', static::defaults()['vat_filing_frequency']);
+
+        return is_string($frequency) && array_key_exists($frequency, static::vatFilingFrequencies())
+            ? $frequency
+            : static::defaults()['vat_filing_frequency'];
+    }
+
+    public static function defaultPaymentTerms(): int
+    {
+        $terms = static::get('default_payment_terms', static::defaults()['default_payment_terms']);
+
+        if (! is_numeric($terms)) {
+            return (int) static::defaults()['default_payment_terms'];
+        }
+
+        return max(0, min(365, (int) $terms));
+    }
+
+    public static function invoiceNumberPrefix(): string
+    {
+        $prefix = static::get('invoice_number_prefix', static::defaults()['invoice_number_prefix']);
+
+        return is_string($prefix) && trim($prefix) !== ''
+            ? trim($prefix)
+            : static::defaults()['invoice_number_prefix'];
+    }
+
+    public static function currencyCode(): string
+    {
+        $currency = static::get('currency', static::defaults()['currency']);
+
+        return is_string($currency) && array_key_exists($currency, static::currencyOptions())
+            ? $currency
+            : static::defaults()['currency'];
+    }
+
     public static function currencySymbol(?string $currency = null): string
     {
-        $currency ??= static::get('currency', static::defaults()['currency']);
+        $currency ??= static::currencyCode();
 
         return match ($currency) {
             'USD' => '$',
@@ -130,7 +282,7 @@ class Setting extends Model
 
     public static function formatMoney(float|int|string $amount, ?string $currency = null): string
     {
-        $currency ??= static::get('currency', static::defaults()['currency']);
+        $currency ??= static::currencyCode();
         $symbol = static::currencySymbol($currency);
         $decimals = $currency === 'JPY' ? 0 : 2;
 

@@ -48,8 +48,8 @@
                     <p class="mt-1 text-sm text-gray-600">{{ __('Drill down from accounts to posted lines and journals.') }}</p>
                 </a>
                 <a href="{{ route('reports.vat') }}" class="block rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition hover:ring-indigo-300">
-                    <h3 class="text-base font-semibold text-gray-900">{{ __('VAT Return') }}</h3>
-                    <p class="mt-1 text-sm text-gray-600">{{ __('Output and input VAT control balances for a period.') }}</p>
+                    <h3 class="text-base font-semibold text-gray-900">{{ \App\Models\Setting::taxLabel() }} {{ __('Return') }}</h3>
+                    <p class="mt-1 text-sm text-gray-600">{{ __('Output and input :tax control balances for a period.', ['tax' => \App\Models\Setting::taxLabel()]) }}</p>
                 </a>
             </div>
         </div>

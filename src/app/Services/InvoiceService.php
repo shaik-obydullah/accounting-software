@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\Invoice;
-use App\Models\InvoiceLine;
+use App\Models\Setting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -40,7 +40,7 @@ class InvoiceService
                 'due_date' => $data['due_date'] ?? null,
                 'status' => Invoice::STATUS_DRAFT,
                 'channel' => $data['channel'] ?? 'direct',
-                'currency' => $data['currency'] ?? 'GBP',
+                'currency' => $data['currency'] ?? Setting::currencyCode(),
                 'fx_rate' => $data['fx_rate'] ?? 1,
                 'net' => $totals['net'],
                 'tax' => $totals['tax'],

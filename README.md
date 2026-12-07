@@ -59,8 +59,13 @@ The app is intentionally single-company. Money is stored as `decimal(15,2)` and 
 
 - Laravel Breeze authentication: login, registration, password reset, email verification and profile.
 - `spatie/laravel-permission` roles and direct permissions, managed at `/users`.
-- Settings for display currency and date/time format; helpers are `Setting::formatMoney()`, `Setting::formatDateTime()` and `Setting::formatDate()`.
+- Settings for company profile, country, base currency, date/time format, tax label and registration, default tax rate, tax filing frequency, invoice number prefix and default payment terms; helpers include `Setting::formatMoney()`, `Setting::formatDate()`, `Setting::formatDateTime()`, `Setting::taxLabel()` and `Setting::defaultTaxRate()`.
+- The configured base currency, tax rate, tax label and payment terms prefill new invoices; the tax filing frequency sets the default period on the tax return report.
 - Role-aware, collapsible sidebar and a live month-to-date dashboard using posted ledger figures.
+
+## Documentation
+
+- [LedgerFlow functional, accounting & testing guide](accounting-guide.md) — product/accounting spec (workflows, posting rules, invariants, test checklist).
 
 ## Run
 
@@ -177,7 +182,7 @@ docker compose exec app php artisan test
 
 Coverage includes authentication, settings, roles/permissions, chart of accounts, cash book posting/voiding, journal balancing, immutable reversals, period close/reopen, invoice posting and FX conversion, duplicate marketplace IDs, expense VAT treatment, report invariants, bank CSV de-duplication and reconciliation.
 
-Current status: **94 passing tests, 432 assertions**.
+Current status: **97 passing tests, 460 assertions**.
 
 ## Useful commands
 

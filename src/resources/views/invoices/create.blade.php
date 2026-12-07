@@ -20,12 +20,12 @@
                     'description' => '',
                     'quantity' => 1,
                     'unit_price' => '',
-                    'tax_rate' => 20,
+                    'tax_rate' => $defaultTaxRate,
                     'account_id' => $incomeAccounts->first()?->id,
                 ]]);
             @endphp
 
-            <form method="POST" action="{{ route('invoices.store') }}" x-data="invoiceForm({{ \Illuminate\Support\Js::from($defaultLines) }})">
+            <form method="POST" action="{{ route('invoices.store') }}" x-data="invoiceForm({{ \Illuminate\Support\Js::from($defaultLines) }}, {{ \Illuminate\Support\Js::from((float) $defaultTaxRate) }})">
                 @csrf
 
                 <div class="space-y-6">
@@ -54,7 +54,7 @@
                             </div>
                             <div>
                                 <x-input-label for="due_date" :value="__('Due date')" />
-                                <x-text-input id="due_date" name="due_date" type="date" class="mt-2 block w-full" :value="old('due_date', now()->addDays(30)->toDateString())" />
+                                <x-text-input id="due_date" name="due_date" type="date" class="mt-2 block w-full" :value="old('due_date', now()->addDays($defaultPaymentTerms)->toDateString())" />
                                 <x-input-error :messages="$errors->get('due_date')" class="mt-2" />
                             </div>
                             <div>
@@ -64,7 +64,7 @@
                             </div>
                             <div>
                                 <x-input-label for="currency" :value="__('Currency')" />
-                                <x-text-input id="currency" name="currency" type="text" maxlength="3" class="mt-2 block w-full uppercase" :value="old('currency', 'GBP')" required />
+                                <x-text-input id="currency" name="currency" type="text" maxlength="3" class="mt-2 block w-full uppercase" :value="old('currency', $defaultCurrency)" required />
                                 <x-input-error :messages="$errors->get('currency')" class="mt-2" />
                             </div>
                             <div>
@@ -94,7 +94,7 @@
                                         <th class="w-28 py-2 px-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Account') }}</th>
                                         <th class="w-24 py-2 px-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Qty') }}</th>
                                         <th class="w-32 py-2 px-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Unit price') }}</th>
-                                        <th class="w-24 py-2 px-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('VAT %') }}</th>
+                                        <th class="w-24 py-2 px-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ $taxLabel }} %</th>
                                         <th class="w-28 py-2 px-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Net') }}</th>
                                         <th class="w-10"></th>
                                     </tr>
@@ -134,7 +134,7 @@
                         <div class="mt-4 flex justify-end">
                             <dl class="w-full max-w-xs space-y-1 text-sm">
                                 <div class="flex justify-between"><dt class="text-gray-500">{{ __('Net') }}</dt><dd class="font-medium" x-text="totals().net.toFixed(2)"></dd></div>
-                                <div class="flex justify-between"><dt class="text-gray-500">{{ __('VAT') }}</dt><dd class="font-medium" x-text="totals().tax.toFixed(2)"></dd></div>
+                                <div class="flex justify-between"><dt class="text-gray-500">{{ $taxLabel }}</dt><dd class="font-medium" x-text="totals().tax.toFixed(2)"></dd></div>
                                 <div class="flex justify-between border-t border-gray-200 pt-1"><dt class="font-semibold">{{ __('Gross') }}</dt><dd class="font-semibold" x-text="totals().gross.toFixed(2)"></dd></div>
                             </dl>
                         </div>
@@ -157,11 +157,11 @@
 
     @push('scripts')
         <script>
-            function invoiceForm(initialLines) {
+            function invoiceForm(initialLines, defaultTaxRate) {
                 return {
-                    lines: initialLines.length ? initialLines : [{ description: '', quantity: 1, unit_price: '', tax_rate: 20, account_id: null }],
+                    lines: initialLines.length ? initialLines : [{ description: '', quantity: 1, unit_price: '', tax_rate: defaultTaxRate, account_id: null }],
                     addLine() {
-                        this.lines.push({ description: '', quantity: 1, unit_price: '', tax_rate: 20, account_id: this.lines[0]?.account_id ?? null });
+                        this.lines.push({ description: '', quantity: 1, unit_price: '', tax_rate: defaultTaxRate, account_id: this.lines[0]?.account_id ?? null });
                     },
                     removeLine(index) {
                         if (this.lines.length > 1) this.lines.splice(index, 1);

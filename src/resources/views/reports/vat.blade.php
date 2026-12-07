@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('VAT Return Preparation') }}</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $taxLabel }} {{ __('Return Preparation') }}</h2>
     </x-slot>
 
     <div class="py-6">
@@ -15,24 +15,24 @@
                 </form>
             </div>
 
-            <p class="max-w-3xl text-sm text-gray-600">{{ __('This prepares figures from the VAT control accounts. It does not submit a return to HMRC or handle Making Tax Digital filing. Validate against current HMRC guidance before filing.') }}</p>
+            <p class="max-w-3xl text-sm text-gray-600">{{ __('This prepares figures from the :tax control accounts. It does not submit a return to a tax authority or handle digital filing. Validate against current local guidance before filing.', ['tax' => $taxLabel]) }}</p>
 
             <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Output VAT (box 1)') }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['output_vat']) }}</p></div>
-                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Input VAT (box 4)') }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['input_vat']) }}</p></div>
-                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Net VAT payable / repayable') }}</p><p class="mt-1 text-xl font-semibold {{ (float) $summary['net'] >= 0 ? 'text-red-700' : 'text-green-700' }}">{{ \App\Models\Setting::formatMoney($summary['net']) }}</p></div>
-                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Sales (ex VAT)') }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['sales']) }}</p></div>
+                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Output :tax (box 1)', ['tax' => $taxLabel]) }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['output_vat']) }}</p></div>
+                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Input :tax (box 4)', ['tax' => $taxLabel]) }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['input_vat']) }}</p></div>
+                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Net :tax payable / repayable', ['tax' => $taxLabel]) }}</p><p class="mt-1 text-xl font-semibold {{ (float) $summary['net'] >= 0 ? 'text-red-700' : 'text-green-700' }}">{{ \App\Models\Setting::formatMoney($summary['net']) }}</p></div>
+                <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200"><p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Sales (ex :tax)', ['tax' => $taxLabel]) }}</p><p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($summary['sales']) }}</p></div>
             </div>
 
             <div class="rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
                 <div class="border-b border-gray-200 px-6 py-4"><h3 class="text-base font-semibold text-gray-900">{{ __('Return boxes') }}</h3></div>
                 <table class="min-w-full divide-y divide-gray-200">
                     <tbody class="divide-y divide-gray-100">
-                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 1 - VAT due on sales') }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['output_vat']) }}</td></tr>
-                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 4 - VAT reclaimed on purchases') }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['input_vat']) }}</td></tr>
-                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 5 - Net VAT payable / repayable') }}</td><td class="px-6 py-3 text-right text-sm font-bold">{{ \App\Models\Setting::formatMoney($summary['net']) }}</td></tr>
-                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 6 - Total sales excluding VAT') }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['sales']) }}</td></tr>
-                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 7 - Total purchases excluding VAT') }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['purchases']) }}</td></tr>
+                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 1 - :tax due on sales', ['tax' => $taxLabel]) }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['output_vat']) }}</td></tr>
+                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 4 - :tax reclaimed on purchases', ['tax' => $taxLabel]) }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['input_vat']) }}</td></tr>
+                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 5 - Net :tax payable / repayable', ['tax' => $taxLabel]) }}</td><td class="px-6 py-3 text-right text-sm font-bold">{{ \App\Models\Setting::formatMoney($summary['net']) }}</td></tr>
+                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 6 - Total sales excluding :tax', ['tax' => $taxLabel]) }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['sales']) }}</td></tr>
+                        <tr><td class="px-6 py-3 text-sm text-gray-600">{{ __('Box 7 - Total purchases excluding :tax', ['tax' => $taxLabel]) }}</td><td class="px-6 py-3 text-right text-sm font-medium">{{ \App\Models\Setting::formatMoney($summary['purchases']) }}</td></tr>
                     </tbody>
                 </table>
             </div>

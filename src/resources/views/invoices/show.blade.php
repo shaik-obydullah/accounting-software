@@ -64,7 +64,7 @@
                     <p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($invoice->net, $invoice->currency) }}</p>
                 </div>
                 <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('VAT') }}</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ \App\Models\Setting::taxLabel() }}</p>
                     <p class="mt-1 text-xl font-semibold">{{ \App\Models\Setting::formatMoney($invoice->tax, $invoice->currency) }}</p>
                     <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Gross') }}</p>
                     <p class="text-xl font-semibold">{{ \App\Models\Setting::formatMoney($invoice->gross, $invoice->currency) }}</p>
@@ -81,7 +81,7 @@
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Account') }}</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Qty') }}</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Unit price') }}</th>
-                                <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('VAT %') }}</th>
+                                <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ \App\Models\Setting::taxLabel() }} %</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Net') }}</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Tax') }}</th>
                             </tr>

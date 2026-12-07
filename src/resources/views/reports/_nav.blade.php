@@ -6,7 +6,7 @@
         'reports.balance-sheet' => __('Balance Sheet'),
         'reports.cash-flow' => __('Cash Flow'),
         'reports.general-ledger' => __('General Ledger'),
-        'reports.vat' => __('VAT Return'),
+        'reports.vat' => \App\Models\Setting::taxLabel().' '.__('Return'),
     ];
 @endphp
 

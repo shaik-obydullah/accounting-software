@@ -28,8 +28,8 @@
                     <p class="mt-1 text-2xl font-semibold text-gray-900">{{ $invoices->count() }}</p>
                 </div>
                 <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Revenue is net of VAT') }}</p>
-                    <p class="mt-1 text-sm text-gray-600">{{ __('Sales post to Accounts Receivable, Sales Revenue and Output VAT.') }}</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Revenue is net of :tax', ['tax' => \App\Models\Setting::taxLabel()]) }}</p>
+                    <p class="mt-1 text-sm text-gray-600">{{ __('Sales post to Accounts Receivable, Sales Revenue and Output :tax.', ['tax' => \App\Models\Setting::taxLabel()]) }}</p>
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Date') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Status') }}</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Net') }}</th>
-                                <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('VAT') }}</th>
+                                <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ \App\Models\Setting::taxLabel() }}</th>
                                 <th class="px-6 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Gross') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>

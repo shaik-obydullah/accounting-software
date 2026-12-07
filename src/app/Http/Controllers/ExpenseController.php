@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreExpenseRequest;
 use App\Models\Account;
 use App\Models\Expense;
+use App\Models\Setting;
 use App\Services\ExpenseService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -39,6 +40,8 @@ class ExpenseController extends Controller
                 ->orderBy('code')
                 ->get(),
             'nextReference' => 'EXP-'.str_pad((string) (Expense::query()->count() + 1), 4, '0', STR_PAD_LEFT),
+            'taxLabel' => Setting::taxLabel(),
+            'defaultTaxRate' => Setting::defaultTaxRate(),
         ]);
     }
 
