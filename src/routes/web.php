@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\BankController;
 use App\Http\Controllers\CashbookController;
@@ -123,6 +124,16 @@ Route::middleware(['auth', 'verified', 'permission:'.Permissions::VIEW_REPORTS])
         Route::get('/cash-flow', 'cashFlow')->name('cash-flow');
         Route::get('/general-ledger', 'generalLedger')->name('general-ledger');
         Route::get('/vat', 'vat')->name('vat');
+    });
+
+Route::middleware(['auth', 'verified', 'permission:'.Permissions::VIEW_REPORTS])
+    ->controller(AiAssistantController::class)
+    ->prefix('ai')
+    ->name('ai.')
+    ->group(function () {
+        Route::get('/assistant', 'index')->name('assistant');
+        Route::post('/assistant', 'ask')->name('assistant.ask');
+        Route::post('/assistant/clear', 'clear')->name('assistant.clear');
     });
 
 Route::middleware(['auth', 'verified', 'permission:'.Permissions::MANAGE_PERIODS])

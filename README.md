@@ -63,6 +63,14 @@ The app is intentionally single-company. Money is stored as `decimal(15,2)` and 
 - The configured base currency, tax rate, tax label and payment terms prefill new invoices; the tax filing frequency sets the default period on the tax return report.
 - Role-aware, collapsible sidebar and a live month-to-date dashboard using posted ledger figures.
 
+### AI assistant (local Ollama)
+
+- Chat-style **AI Assistant** page (`/ai/assistant`, sidebar link) for asking questions about your books.
+- Uses a **local Ollama** model (default: `smollm:135m`, ~92 MB) for privacy and low resource usage.
+- Answers are grounded on a live accounting snapshot (MTD revenue/expenses/net profit, cash/bank balance, outstanding invoices, invoice/journal counts, recent invoices).
+- Common accounting questions (profit, revenue, expenses, cash/bank, invoices/outstanding, summary) are answered deterministically from real data; the local model is used as a fallback for open-ended questions.
+- Configurable via env: `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT` (see `src/config/ai.php`).
+
 ## Documentation
 
 - [LedgerFlow functional, accounting & testing guide](accounting-guide.md) — product/accounting spec (workflows, posting rules, invariants, test checklist).
@@ -91,6 +99,25 @@ After changing Blade or Tailwind classes, rebuild front-end assets:
 cd src
 npm run build
 ```
+
+### AI assistant (Ollama)
+
+The AI assistant uses a local Ollama model. Start Ollama and pull the default small model (92 MB):
+
+```sh
+docker compose up -d ollama ollama-pull
+docker compose exec ollama ollama list   # confirm smollm:135m is available
+```
+
+Defaults (can be set in `src/.env`):
+
+```env
+OLLAMA_BASE_URL=http://ollama:11434
+OLLAMA_MODEL=smollm:135m
+OLLAMA_TIMEOUT=60
+```
+
+If you run Ollama on the host instead of Docker, set `OLLAMA_BASE_URL=http://host.docker.internal:11434` (or your host URL) and run `ollama pull smollm:135m`.
 
 ## Seed data
 
@@ -171,6 +198,7 @@ Key services:
 - `src/app/Services/ExpenseService.php` — expense and VAT posting.
 - `src/app/Services/BankService.php` — bank transactions, CSV import, matching and summaries.
 - `src/app/Services/ReportService.php` — trial balance, profit, balance sheet, cash flow, ledger and VAT.
+- `src/app/Services/AiAssistantService.php` — local Ollama chat assistant grounded on a live accounting snapshot (with deterministic answers for common questions).
 
 ## Testing
 
@@ -180,7 +208,7 @@ Tests use an in-memory SQLite database. Run them with:
 docker compose exec app php artisan test
 ```
 
-Coverage includes authentication, settings, roles/permissions, chart of accounts, cash book posting/voiding, journal balancing, immutable reversals, period close/reopen, invoice posting and FX conversion, duplicate marketplace IDs, expense VAT treatment, report invariants, bank CSV de-duplication and reconciliation.
+Coverage includes authentication, settings, roles/permissions, chart of accounts, cash book posting/voiding, journal balancing, immutable reversals, period close/reopen, invoice posting and FX conversion, duplicate marketplace IDs, expense VAT treatment, report invariants, bank CSV de-duplication, reconciliation, and the AI assistant (authorization, chat response, and session history).
 
 Current status: **97 passing tests, 460 assertions**.
 
