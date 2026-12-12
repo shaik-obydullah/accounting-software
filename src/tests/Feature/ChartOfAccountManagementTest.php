@@ -68,9 +68,81 @@ class ChartOfAccountManagementTest extends TestCase
             'name' => 'Cash',
             'type' => Account::TYPE_ASSET,
             'normal_balance' => Account::NORMAL_DEBIT,
+            'report_group' => Account::GROUP_CURRENT_ASSET,
             'financial_statement_classification' => Account::CLASSIFICATION_BALANCE_SHEET,
             'is_active' => true,
         ]);
+    }
+
+    public function test_authorized_user_can_create_fixed_asset_and_contra_asset_accounts(): void
+    {
+        $user = $this->authorizedUser();
+
+        $this->actingAs($user)
+            ->post(route('chart-of-accounts.store'), [
+                'code' => '1520',
+                'name' => 'Vehicles',
+                'type' => Account::TYPE_ASSET,
+                'normal_balance' => Account::NORMAL_DEBIT,
+                'report_group' => Account::GROUP_FIXED_ASSET,
+                'is_active' => true,
+            ])
+            ->assertRedirect(route('chart-of-accounts.index'));
+
+        $this->assertDatabaseHas('accounts', [
+            'code' => '1520',
+            'name' => 'Vehicles',
+            'type' => Account::TYPE_ASSET,
+            'normal_balance' => Account::NORMAL_DEBIT,
+            'report_group' => Account::GROUP_FIXED_ASSET,
+        ]);
+
+        $this->actingAs($user)
+            ->post(route('chart-of-accounts.store'), [
+                'code' => '1530',
+                'name' => 'Accumulated Depreciation - Vehicles',
+                'type' => Account::TYPE_ASSET,
+                'normal_balance' => Account::NORMAL_CREDIT,
+                'report_group' => Account::GROUP_FIXED_ASSET,
+                'is_active' => true,
+            ])
+            ->assertRedirect(route('chart-of-accounts.index'));
+
+        $this->assertDatabaseHas('accounts', [
+            'code' => '1530',
+            'name' => 'Accumulated Depreciation - Vehicles',
+            'type' => Account::TYPE_ASSET,
+            'normal_balance' => Account::NORMAL_CREDIT,
+            'report_group' => Account::GROUP_FIXED_ASSET,
+        ]);
+    }
+
+    public function test_report_group_must_be_valid_for_the_account_type(): void
+    {
+        $user = $this->authorizedUser();
+
+        $this->actingAs($user)
+            ->post(route('chart-of-accounts.store'), [
+                'code' => '1540',
+                'name' => 'Invalid Group',
+                'type' => Account::TYPE_ASSET,
+                'normal_balance' => Account::NORMAL_DEBIT,
+                'report_group' => Account::GROUP_OPERATING_EXPENSES,
+                'is_active' => true,
+            ])
+            ->assertSessionHasErrors(['report_group']);
+    }
+
+    public function test_create_form_exposes_report_group_and_normal_balance(): void
+    {
+        $user = $this->authorizedUser();
+
+        $this->actingAs($user)
+            ->get(route('chart-of-accounts.create'))
+            ->assertOk()
+            ->assertSee('Report Group')
+            ->assertSee('Normal Balance')
+            ->assertSee(Account::GROUP_FIXED_ASSET);
     }
 
     public function test_authorized_user_can_update_account(): void
@@ -96,6 +168,56 @@ class ChartOfAccountManagementTest extends TestCase
             'id' => $account->id,
             'code' => '1010',
             'name' => 'Petty Cash',
+        ]);
+    }
+
+    public function test_authorized_user_can_update_report_group_and_normal_balance(): void
+    {
+        $user = $this->authorizedUser();
+        $account = $this->createAccount(['code' => '1500', 'name' => 'Equipment', 'type' => Account::TYPE_ASSET]);
+
+        $this->actingAs($user)
+            ->put(route('chart-of-accounts.update', $account), [
+                'code' => '1500',
+                'name' => 'Equipment',
+                'type' => Account::TYPE_ASSET,
+                'normal_balance' => Account::NORMAL_CREDIT,
+                'report_group' => Account::GROUP_FIXED_ASSET,
+                'is_active' => true,
+            ])
+            ->assertRedirect(route('chart-of-accounts.edit', $account));
+
+        $this->assertDatabaseHas('accounts', [
+            'id' => $account->id,
+            'normal_balance' => Account::NORMAL_CREDIT,
+            'report_group' => Account::GROUP_FIXED_ASSET,
+        ]);
+    }
+
+    public function test_update_preserves_existing_report_group_when_omitted(): void
+    {
+        $user = $this->authorizedUser();
+        $account = $this->createAccount([
+            'code' => '1510',
+            'name' => 'Accumulated Depreciation',
+            'type' => Account::TYPE_ASSET,
+            'normal_balance' => Account::NORMAL_CREDIT,
+            'report_group' => Account::GROUP_FIXED_ASSET,
+        ]);
+
+        $this->actingAs($user)
+            ->put(route('chart-of-accounts.update', $account), [
+                'code' => '1510',
+                'name' => 'Accumulated Depreciation',
+                'type' => Account::TYPE_ASSET,
+                'is_active' => true,
+            ])
+            ->assertRedirect(route('chart-of-accounts.edit', $account));
+
+        $this->assertDatabaseHas('accounts', [
+            'id' => $account->id,
+            'normal_balance' => Account::NORMAL_CREDIT,
+            'report_group' => Account::GROUP_FIXED_ASSET,
         ]);
     }
 

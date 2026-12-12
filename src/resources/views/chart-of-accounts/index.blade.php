@@ -52,6 +52,7 @@
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Code') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Account Name') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Type') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Report Group') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Normal Balance') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Classification') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">{{ __('Status') }}</th>
@@ -69,6 +70,7 @@
                                         @endif
                                     </td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ $account->type }}</td>
+                                    <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ $account->reportGroup() }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ $account->normal_balance }}</td>
                                     <td class="whitespace-nowrap px-6 py-4 text-sm text-gray-600">{{ $account->financial_statement_classification }}</td>
                                     <td class="whitespace-nowrap px-6 py-4">
@@ -93,7 +95,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="px-6 py-12 text-center text-sm text-gray-500">{{ __('No accounts found.') }}</td>
+                                    <td colspan="8" class="px-6 py-12 text-center text-sm text-gray-500">{{ __('No accounts found.') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

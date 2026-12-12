@@ -1,8 +1,34 @@
 @php
     $isEdit = $account->exists;
+    $selectedType = old('type', $account->type);
+    $selectedReportGroup = old('report_group', $account->report_group ?: ($selectedType ? $account->reportGroup() : ''));
+    $selectedNormalBalance = old('normal_balance', $account->normal_balance ?: ($selectedType ? \App\Models\Account::normalBalanceForType($selectedType) : \App\Models\Account::NORMAL_DEBIT));
 @endphp
 
-<div class="grid gap-6 md:grid-cols-2">
+<div
+    x-data="{
+        type: @js($selectedType),
+        reportGroup: @js($selectedReportGroup),
+        normalBalance: @js($selectedNormalBalance),
+        normalBalanceTouched: false,
+        groups: @js($reportGroupsByType),
+        defaults: @js($defaultNormalBalances),
+        get availableGroups() {
+            return this.groups[this.type] || [];
+        },
+        syncType() {
+            this.$nextTick(() => {
+                if (! this.availableGroups.includes(this.reportGroup)) {
+                    this.reportGroup = this.availableGroups[0] || '';
+                }
+                if (! this.normalBalanceTouched && this.type) {
+                    this.normalBalance = this.defaults[this.type];
+                }
+            });
+        },
+    }"
+    class="grid gap-6 md:grid-cols-2"
+>
     <div>
         <x-input-label for="code" :value="__('Account Code')" />
         <x-text-input id="code" name="code" type="text" class="mt-2 block w-full" :value="old('code', $account->code)" required />
@@ -17,13 +43,35 @@
 
     <div>
         <x-input-label for="type" :value="__('Account Type')" />
-        <select id="type" name="type" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+        <select id="type" name="type" x-model="type" @change="syncType()" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
             <option value="">{{ __('Select type') }}</option>
             @foreach ($types as $type)
                 <option value="{{ $type }}" @selected(old('type', $account->type) === $type)>{{ $type }}</option>
             @endforeach
         </select>
         <x-input-error :messages="$errors->get('type')" class="mt-2" />
+    </div>
+
+    <div>
+        <x-input-label for="normal_balance" :value="__('Normal Balance')" />
+        <select id="normal_balance" name="normal_balance" x-model="normalBalance" @change="normalBalanceTouched = true" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+            @foreach ([\App\Models\Account::NORMAL_DEBIT, \App\Models\Account::NORMAL_CREDIT] as $balance)
+                <option value="{{ $balance }}" @selected(old('normal_balance', $selectedNormalBalance) === $balance)>{{ $balance }}</option>
+            @endforeach
+        </select>
+        <p class="mt-1 text-xs text-gray-500">{{ __('Debit for assets and expenses; credit for liabilities, equity and income. Use credit for contra-asset accounts such as accumulated depreciation.') }}</p>
+        <x-input-error :messages="$errors->get('normal_balance')" class="mt-2" />
+    </div>
+
+    <div>
+        <x-input-label for="report_group" :value="__('Report Group')" />
+        <select id="report_group" name="report_group" x-model="reportGroup" x-init="$nextTick(() => { $el.value = reportGroup; })" class="mt-2 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+            <template x-for="group in availableGroups" :key="group">
+                <option :value="group" x-text="group"></option>
+            </template>
+        </select>
+        <p class="mt-1 text-xs text-gray-500">{{ __('Controls where this account appears on the balance sheet or income statement. Fixed assets use the Fixed Asset group.') }}</p>
+        <x-input-error :messages="$errors->get('report_group')" class="mt-2" />
     </div>
 
     <div>

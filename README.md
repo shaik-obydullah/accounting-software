@@ -12,7 +12,7 @@ The app is intentionally single-company. Money is stored as `decimal(15,2)` and 
 - **Immutable posted journals** — posted entries are never edited or deleted. Corrections are made with compensating reversal journals that keep the original source and link back through `reverses_id`.
 - **Monthly accounting periods** — periods are created automatically for a posting date. Closed or locked periods reject postings. A period cannot close while it contains draft journals and its trial balance must balance. Closed periods can be reopened by an authorised user.
 - **Audit trail** — creates, posts, reversals, invoice/expense activity, bank reconciliation and period changes are recorded in `audit_events` with actor, action, entity and JSON before/after data.
-- **Chart of Accounts** — UK-style seeded chart with account types, normal balances, report groups and cash-flow classifications. Accounts with posted activity are archived instead of deleted.
+- **Chart of Accounts** — UK-style seeded chart with account types, normal balances, report groups and cash-flow classifications. Accounts with posted activity are archived instead of deleted. New accounts can set their report group and normal balance, including credit-normal contra-assets such as accumulated depreciation.
 
 ### Sales invoices
 

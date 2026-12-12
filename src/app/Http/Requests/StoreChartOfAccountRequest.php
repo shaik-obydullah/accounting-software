@@ -20,8 +20,13 @@ class StoreChartOfAccountRequest extends FormRequest
 
         if (is_string($type) && in_array($type, Account::TYPES, true)) {
             $this->merge([
-                'normal_balance' => Account::normalBalanceForType($type),
+                'normal_balance' => $this->filled('normal_balance')
+                    ? $this->input('normal_balance')
+                    : Account::normalBalanceForType($type),
                 'financial_statement_classification' => Account::classificationForType($type),
+                'report_group' => $this->filled('report_group')
+                    ? $this->input('report_group')
+                    : Account::defaultReportGroupForType($type),
             ]);
         }
 
@@ -35,11 +40,15 @@ class StoreChartOfAccountRequest extends FormRequest
      */
     public function rules(): array
     {
+        $type = $this->input('type');
+        $reportGroups = is_string($type) ? Account::reportGroupsForType($type) : [];
+
         return [
             'code' => ['required', 'string', 'max:50', Rule::unique('accounts', 'code')],
             'name' => ['required', 'string', 'max:255'],
             'type' => ['required', 'string', Rule::in(Account::TYPES)],
             'normal_balance' => ['required', 'string', Rule::in([Account::NORMAL_DEBIT, Account::NORMAL_CREDIT])],
+            'report_group' => ['required', 'string', Rule::in($reportGroups)],
             'parent_id' => ['nullable', 'integer', Rule::exists('accounts', 'id')],
             'financial_statement_classification' => ['required', 'string', Rule::in([Account::CLASSIFICATION_BALANCE_SHEET, Account::CLASSIFICATION_INCOME_STATEMENT])],
             'description' => ['nullable', 'string', 'max:1000'],

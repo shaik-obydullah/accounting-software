@@ -47,6 +47,8 @@ class ChartOfAccountController extends Controller
         return view('chart-of-accounts.create', [
             'account' => new Account(['is_active' => true]),
             'types' => Account::TYPES,
+            'reportGroupsByType' => Account::reportGroupsByType(),
+            'defaultNormalBalances' => Account::normalBalancesByType(),
             'parents' => Account::query()->orderBy('code')->get(),
         ]);
     }
@@ -65,6 +67,8 @@ class ChartOfAccountController extends Controller
         return view('chart-of-accounts.edit', [
             'account' => $chartOfAccount,
             'types' => Account::TYPES,
+            'reportGroupsByType' => Account::reportGroupsByType(),
+            'defaultNormalBalances' => Account::normalBalancesByType(),
             'parents' => Account::query()->whereKeyNot($chartOfAccount->id)->orderBy('code')->get(),
         ]);
     }

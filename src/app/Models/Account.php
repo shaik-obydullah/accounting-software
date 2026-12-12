@@ -125,6 +125,61 @@ class Account extends Model
             : self::CLASSIFICATION_BALANCE_SHEET;
     }
 
+    /**
+     * Report groups that make sense for a given account type.
+     *
+     * @return array<int, string>
+     */
+    public static function reportGroupsForType(string $type): array
+    {
+        return match ($type) {
+            self::TYPE_ASSET => [self::GROUP_CURRENT_ASSET, self::GROUP_FIXED_ASSET],
+            self::TYPE_LIABILITY => [self::GROUP_CURRENT_LIABILITY, self::GROUP_LONG_TERM_LIABILITY],
+            self::TYPE_EQUITY => [self::GROUP_EQUITY],
+            self::TYPE_INCOME => [self::GROUP_REVENUE],
+            self::TYPE_EXPENSE => [self::GROUP_COST_OF_SALES, self::GROUP_OPERATING_EXPENSES],
+            default => [],
+        };
+    }
+
+    /**
+     * @return array<string, array<int, string>>
+     */
+    public static function reportGroupsByType(): array
+    {
+        $groups = [];
+
+        foreach (self::TYPES as $type) {
+            $groups[$type] = self::reportGroupsForType($type);
+        }
+
+        return $groups;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function normalBalancesByType(): array
+    {
+        $balances = [];
+
+        foreach (self::TYPES as $type) {
+            $balances[$type] = self::normalBalanceForType($type);
+        }
+
+        return $balances;
+    }
+
+    public static function defaultReportGroupForType(string $type): string
+    {
+        return self::reportGroupsForType($type)[0] ?? self::GROUP_CURRENT_ASSET;
+    }
+
+    public static function isReportGroupValidForType(string $group, string $type): bool
+    {
+        return in_array($group, self::reportGroupsForType($type), true);
+    }
+
     public function journalLines(): HasMany
     {
         return $this->hasMany(JournalLine::class);
